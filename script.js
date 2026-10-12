@@ -20,6 +20,20 @@ let noClickCount = 0;
 let yesScale = 1;
 let isGameOver = false;
 
+// Show the cute image that reacts to the player's choice
+function showValentineImage(src) {
+    const image = document.getElementById('valentine-image');
+    if (!image) return;
+
+    image.src = src;
+    image.hidden = false;
+
+    // Restart the pop animation so it reacts every time
+    image.style.animation = 'none';
+    void image.offsetWidth;
+    image.style.animation = '';
+}
+
 // Move no button away from cursor
 function moveNoButtonAway() {
     const noBtn = document.querySelector('.no-btn');
@@ -76,6 +90,9 @@ function handleNo() {
     
     // Move the no button away
     moveNoButtonAway();
+    
+    // Show the begging image
+    showValentineImage('images/cutie beg.jpg');
     
     // Make yes button bigger
     yesScale += 0.3;
@@ -134,6 +151,7 @@ function handleYes() {
     const content = document.createElement('div');
     content.className = 'success-content';
     content.innerHTML = `
+        <img class="valentine-image" src="images/cute yey.jpg" alt="Cute celebration">
         <h2>YESSSS! 🎉</h2>
         <div class="success-emoji">💕💖💕</div>
         <p style="font-size: 1.8rem; color: #e74c3c; margin: 20px 0;">
